@@ -1,0 +1,922 @@
+1. Условные операторы в JavaScript (if, else if, else, switch, ? :) — это конструкции, управляющие ветвлением программы, выполняя блоки кода на основе истинности (true/false) логического выражения. Они позволяют принимать решения в коде, проверяя условия, такие как сравнение величин
+let age = 20;
+
+if (age >= 18) {
+    console.log("Вы взрослый");  // Выполнится
+}
+
+if (age < 18) {
+    console.log("Вы ребенок");   // Не выполнится
+}
+
+
+
+// else - если условие false
+let temperature = 25;
+
+if (temperature > 30) {
+    console.log("Жарко");
+} else {
+    console.log("Не жарко");  // Выполнится
+}
+
+
+
+// else if - несколько условий
+let score = 85;
+
+if (score >= 90) {
+    console.log("Отлично");
+} else if (score >= 70) {
+    console.log("Хорошо");    // Выполнится
+} else if (score >= 50) {
+    console.log("Удовлетворительно");
+} else {
+    console.log("Неудовлетворительно");
+}
+
+
+
+
+Switch — это альтернатива длинным цепочкам if-else if, когда нужно сравнить одно значение с несколькими вариантами.
+
+let dayNumber = 3;
+let dayName;
+
+switch (dayNumber) {
+    case 1:
+        dayName = "Понедельник";
+        break;
+    case 2:
+        dayName = "Вторник";
+        break;
+    case 3:
+        dayName = "Среда";  // Это выполнится
+        break;
+    case 4:
+        dayName = "Четверг";
+        break;
+    case 5:
+        dayName = "Пятница";
+        break;
+    default:
+        dayName = "Неизвестный день";
+}
+
+console.log(dayName);  // "Среда"
+  
+case — это метка сравнения внутри оператора switch. Он определяет конкретное значение, с которым сравнивается выражение в switch().
+
+
+2. Тернарный оператор (? :) — это сокращенная форма записи условного оператора if-else. Он позволяет записывать простые условия в одну строку.
+
+let age = 20;
+
+// Обычный if-else
+let status;
+if (age >= 18) {
+    status = "совершеннолетний";
+} else {
+    status = "несовершеннолетний";
+}
+
+// Тернарный оператор (то же самое в одну строку)
+let status2 = age >= 18 ? "совершеннолетний" : "несовершеннолетний";
+
+console.log(status);   // "совершеннолетний"
+console.log(status2);  // "совершеннолетний"
+
+
+
+
+3. Циклические конструкции (циклы) — это конструкции, которые позволяют повторять выполнение блока кода несколько раз.
+Цикл FOR Используется когда известно количество повторений.
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+
+
+Цикл while Выполняется пока условие истинно. 
+// Счетчик от 1 до 3
+let i = 1;
+
+while (i <= 3) {
+    console.log(i);  // 1, потом 2, потом 3
+    i++;  // Увеличиваем i на 1 каждый раз
+}
+// Вывод: 1 2 3
+
+
+ Цикл do...while Всегда выполняется хотя бы один раз, потом проверяет условие.
+// Выполнить хотя бы один раз
+let i = 1;
+
+do {
+    console.log(i);  // Выполнится всегда хотя бы один раз
+    i++;
+} while (i <= 3);
+
+
+for...in — это цикл для перебора свойств объектов.
+
+let person = {
+    name: "Иван",
+    age: 30,
+    city: "Москва"
+};
+
+// Перебираем все свойства объекта
+for (let key in person) {
+    console.log(key + ": " + person[key]);
+}
+// Вывод:
+// name: Иван
+// age: 30  
+// city: Москва
+
+
+for...of — это цикл для перебора значений в массивах, строках и других коллекциях.
+
+et слово = "привет";
+
+for (let буква of слово) {
+    console.log(буква);
+}
+// Вывод: п р и в е т (каждая буква на новой строке)
+
+
+
+
+4. Оператор выбора switch-конструкция которая сравнивает выражение с несколькими значениями(case)
+
+const day=3;
+let dayName;
+
+switch(day) {
+  case 1:
+    dayName= 'понедельник';
+    break;
+  case 2:
+    dayName='вторник';
+    break;
+  case 3:
+    dayName='среда';
+    break;
+  default:
+    dayName='неизвестный день'
+}
+console.log(dayName);
+
+
+5. function declaration(объявление функции)-один из способов создания функции при котором функция объявляется с помощью ключевого слова function
+  
+ function sum(a+b) {
+     return a+b;
+}
+console.log(sum(5,3));
+console.log(sum(10,20));
+
+
+
+
+
+function chekAge(age) {
+  if( age>=18) {
+    return "совершеннолетний";
+  } else {
+    return "несовершеннолетний";
+  }
+}
+
+
+Особенности: 
+     1.полностью поднимается в начало области видимости(Hoisting)
+               sayHello();
+               function sayHello(){
+                 console.log("Привет");
+               }
+
+      2. Имеют собственный контекст(this)
+               const user= {
+                 name: "Anna",
+                 greet: function() {
+                   console.log('Привет, я &{this.name}');
+                 }
+                };
+                user.greet();
+6. function expression-способ создания функции при котором фнкция является частью выражения. Нельзя вызвать до объявления
+    // создание функции как выражения
+        const greet = function() {
+          console.log("hello world");
+        };
+        greet();
+   // функция с параметрами
+      const sum = function(a,b) {
+        return a + b;
+      };
+      console.log(sum(5,3));
+
+
+
+7. callback функции - функция, которая переается другой функции в качестве аргумента и выполняется после завершения какой либо операции или при наступлении определенного события
+   
+
+    function greet(name, callback) {
+       console.log('Привет,' +name);
+       callback();
+    }
+    function sayGoodbye() {
+      concole.log('Пока!');
+    }
+    greet('Алексей', sayGoodbye);
+
+
+8. Стрелочные функции-более короткий синтаксис для создания функций. Не имеет своего this 
+    const add = (a,b) => a + b;
+     
+    const square = x => x*x;
+   
+    const sayHello = () => "Привет";
+
+
+     console.log(add(2,3));
+     console.log(square(5));
+     console.log(sayHello());
+
+9. Строка - полседовательность символов используемая для представления текста
+
+ Свойства:
+1) длина строки (length)
+  const текст ="Привет";
+  console.log(текст.length);
+
+
+  const пустая= "";
+  console.log(пустая.length);
+     
+  2)индексация-доступ к символам
+  
+   const слово = "JavaScript";
+   console.log(слово[0]);
+   console.log(слово[4]);
+   console.log(слово[10]);
+
+Методы:
+ 1) поиск в строке 
+IndexOf-найти первое вхождение
+    const текст = "я изучаю JavaScript";
+    console.log(текст.indexOf("JavaScript"));
+    console.log(текст.indexOf("javaScript"));
+lastIndexOf-найти последнее вхождение
+    const текст = "я изучаю JavaScript";
+    console.log(текст.lastIndexOf("JavaScript"));
+    console.log(текст.lastIndexOf("a"));
+includes()- проверить содержит ли строка подстроку
+    const email = "user@example.com";
+    console.log(email.includes("@"));
+    console.log(email.includes("gmail"));
+2) извлечение части строки 
+slice()-вырезатьчасть строки
+    const текст="JavaScript - это интересно";
+    console.log(текст.slice(0,10));
+3) замена и потвторение replace()
+   const текст = "Я люблю JavaScript и JavaScript";
+   console.log(текст.replace("JavaScript", "Python"));
+charAt- Получить символ по поизиции
+   const слово = "JavaScript";
+   console.log(слово.charAt(0));
+
+10. Массив — упорядоченная коллекция данных любого типа. Индексы начинаются с 0.
+
+// Создание массива
+let fruits = ['яблоко', 'банан', 'апельсин'];
+
+// ДОБАВЛЕНИЕ элементов
+fruits.push('груша');          // В конец
+console.log(fruits);           // ['яблоко', 'банан', 'апельсин', 'груша']
+
+fruits.unshift('лимон');       // В начало
+console.log(fruits);           // ['лимон', 'яблоко', 'банан', 'апельсин', 'груша']
+
+fruits.splice(2, 0, 'киви');   // На позицию 2
+console.log(fruits);           // ['лимон', 'яблоко', 'киви', 'банан', 'апельсин', 'груша']
+
+// УДАЛЕНИЕ элементов
+let last = fruits.pop();       // Удалить последний
+console.log(last);             // 'груша'
+console.log(fruits);           // ['лимон', 'яблоко', 'киви', 'банан', 'апельсин']
+
+let first = fruits.shift();    // Удалить первый
+console.log(first);            // 'лимон'
+console.log(fruits);           // ['яблоко', 'киви', 'банан', 'апельсин']
+
+fruits.splice(1, 2);           // Удалить 2 элемента с позиции 1
+console.log(fruits);           // ['яблоко', 'апельсин']
+
+// ПОИСК элементов
+let fruits2 = ['яблоко', 'банан', 'апельсин', 'банан'];
+let index = fruits2.indexOf('банан');     // Найти индекс первого
+console.log(index);            // 1
+
+let lastIndex = fruits2.lastIndexOf('банан'); // Найти индекс последнего
+console.log(lastIndex);        // 3
+
+let exists = fruits2.includes('яблоко');  // Проверить наличие
+console.log(exists);           // true
+
+let found = fruits2.find(fruit => fruit.length > 5);  // Найти первый >5 символов
+console.log(found);            // 'апельсин'
+
+// ЗАМЕНА элементов
+fruits2[0] = 'манго';                     // Заменить по индексу
+console.log(fruits2);         // ['манго', 'банан', 'апельсин', 'банан']
+
+fruits2.splice(1, 1, 'персик');          // Заменить 1 элемент с позиции 1
+console.log(fruits2);         // ['манго', 'персик', 'апельсин', 'банан']
+
+let fruits3 = ['a', 'b', 'c', 'd', 'e'];
+fruits3.fill('фрукт', 0, 2);             // Заменить элементы 0-1 на 'фрукт'
+console.log(fruits3);         // ['фрукт', 'фрукт', 'c', 'd', 'e']
+
+
+11. Многомерные массивы
+Что это: Массив, содержащий другие массивы в качестве элементов.
+
+// Создание матрицы 3x3
+let matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+];
+
+// Доступ к элементам
+console.log(matrix[0][1]);     // 2
+console.log(matrix[2][0]);     // 7
+
+// Таблица студентов
+let students = [
+    ['Иван', 20, 'информатика'],
+    ['Мария', 21, 'математика'],
+    ['Алексей', 19, 'физика']
+];
+
+console.log(students[1][0]);   // 'Мария'
+console.log(students[0][2]);   // 'информатика'
+
+
+12. Методы массивов
+
+let numbers = [1, 2, 3, 4, 5];
+let users = [
+    {name: 'Анна', age: 25},
+    {name: 'Петр', age: 30},
+    {name: 'Мария', age: 20}
+];
+
+// forEach-выполнить функцию для каждого элемента
+numbers.forEach(num => console.log(num * 2));
+
+// map-преобразовать каждый элемент, вернуть новый массив
+let doubled = numbers.map(num => num * 2);
+console.log(doubled);  // [2, 4, 6, 8, 10]
+
+// filter-отфильтровать элементы по условию
+let even = numbers.filter(num => num % 2 === 0);
+console.log(even);     // [2, 4]
+
+// reduce-свернуть массив к одному значению
+let sum = numbers.reduce((total, num) => total + num, 0);
+console.log(sum);      // 15
+
+13. Регулярные выражения (regex или regexp) — это специальные шаблоны, состоящие из обычных символов и метасимволов, используемые для поиска, замены, валидации (проверки) и манипуляции подстроками в тексте
+
+let text = "Hello world! Hello everyone!";
+
+// Проверка
+console.log(/hello/i.test(text));  // true
+
+// Поиск всех совпадений
+let matches = text.match(/hello/gi);
+console.log(matches);  // ['Hello', 'Hello']
+
+// Замена
+let newText = text.replace(/hello/gi, 'Hi');
+console.log(newText);  // "Hi world! Hi everyone!"
+
+14. Объект Date для работы с датами и временем.
+
+let now = new Date();
+console.log(now.getDate());        // число месяца
+console.log(now.getMonth() + 1);   // месяц (1-12)
+console.log(now.getFullYear());    // год
+
+// Форматирование
+console.log(now.toLocaleDateString('ru-RU'));  // "15.06.2024"
+
+15. Объекты в JavaScript — это сложные структуры данных, представляющие собой коллекции пар «ключ:значение» (свойств), где ключи — строки или символы, а значения — любые типы данных, включая функции (методы)
+
+let person = {
+    name: 'Иван',
+    age: 30,
+    city: 'Москва'
+};
+
+// Доступ к свойствам
+console.log(person.name);      // 'Иван'
+console.log(person['age']);    // 30
+
+// Перебор
+for (let key in person) {
+    console.log(key + ': ' + person[key]);
+}
+
+16. Методы объектов
+
+let calculator = {
+    a: 0,
+    b: 0,
+    
+    setValues: function(x, y) {
+        this.a = x;
+        this.b = y;
+    },
+    
+    sum: function() {
+        return this.a + this.b;
+    }
+};
+
+calculator.setValues(5, 3);
+console.log(calculator.sum());  // 8
+
+// Конструктор
+function Person(name, age) {
+    this.name = name;
+    this.age = age;
+}
+
+let person1 = new Person('Анна', 25);
+console.log(person1.name);  // 'Анна'
+
+
+17. JSON (JavaScript Object Notation) — текстовый формат для хранения и передачи данных.
+
+// JSON-строка (всегда в кавычках, ключи тоже в кавычках)
+let jsonString = '{"name": "Анна", "age": 25, "city": "Москва"}';
+
+// 1. ПРЕОБРАЗОВАНИЕ JSON в объект JS
+let person = JSON.parse(jsonString);
+console.log(person.name);  // "Анна"
+console.log(person.age);   // 25
+
+// 2. ПРЕОБРАЗОВАНИЕ объекта JS в JSON
+let user = {
+    name: "Петр",
+    age: 30,
+    isAdmin: true,
+    hobbies: ["чтение", "спорт"]
+};
+
+let json = JSON.stringify(user);
+console.log(json);
+// '{"name":"Петр","age":30,"isAdmin":true,"hobbies":["чтение","спорт"]}'
+
+// 3. Практическое использование
+// Сохранение в localStorage
+localStorage.setItem('user', JSON.stringify(user));
+
+// Чтение из localStorage
+let savedUser = JSON.parse(localStorage.getItem('user'));
+console.log(savedUser.name);  // "Петр"
+
+// 4. Форматирование JSON
+let prettyJson = JSON.stringify(user, null, 2);
+console.log(prettyJson);
+/*
+{
+  "name": "Петр",
+  "age": 30,
+  "isAdmin": true,
+  "hobbies": [
+    "чтение",
+    "спорт"
+  ]
+}
+*/
+
+18. Флаги свойств
+Что это: Специальные атрибуты свойств объекта: writable, enumerable, configurable. Флаги свойств — это "настройки безопасности" для свойств объекта, которые говорят, что с ними можно делать, а что нельзя.
+
+// Конфиг игры
+let game = {};
+
+// 1. НАЗВАНИЕ ИГРЫ - нельзя менять, видно везде, нельзя удалить
+Object.defineProperty(game, 'title', {
+    value: "Супер Игра",
+    writable: false,      // ✗ нельзя изменить
+    enumerable: true,     // ✓ видно в циклах
+    configurable: false   // ✗ нельзя удалить
+});
+
+// 2. СЕКРЕТНЫЙ КОД - можно менять, но не видно в циклах
+Object.defineProperty(game, 'cheatCode', {
+    value: "IDDQD",
+    writable: true,       // ✓ можно изменить
+    enumerable: false,    // ✗ не видно в циклах
+    configurable: true    // ✓ можно удалить
+});
+
+// 3. СЧЕТ - можно всё
+Object.defineProperty(game, 'score', {
+    value: 0,
+    writable: true,       // ✓ можно менять
+    enumerable: true,     // ✓ видно в циклах
+    configurable: true    // ✓ можно удалить
+});
+
+// 4. ВЕРСИЯ - константа, но можно удалить
+Object.defineProperty(game, 'version', {
+    value: "1.0",
+    writable: false,      // ✗ нельзя изменить
+    enumerable: true,     // ✓ видно в циклах
+    configurable: true    // ✓ можно удалить
+});
+
+// ТЕСТИРУЕМ:
+console.log("=== ТЕСТИРУЕМ ИГРУ ===");
+
+// 1. Пытаемся изменить название
+console.log("\n1. Меняем название игры:");
+game.title = "Другая Игра";  // Не сработает
+console.log("Название:", game.title);  // "Супер Игра"
+
+// 2. Что видно в цикле?
+console.log("\n2. Что видно в for..in:");
+for (let key in game) {
+    console.log(`   ${key}: ${game[key]}`);
+}
+// Выведет: title, score, version
+// cheatCode не покажется!
+
+// 3. Меняем счет
+console.log("\n3. Меняем счет:");
+game.score = 100;
+console.log("Счет:", game.score);  // 100
+
+// 4. Меняем чит-код
+console.log("\n4. Меняем чит-код:");
+game.cheatCode = "IDKFA";
+console.log("Чит-код:", game.cheatCode);  // "IDKFA"
+
+// 5. Удаляем версию
+console.log("\n5. Удаляем версию:");
+delete game.version;  // Сработает
+console.log("Версия после удаления:", game.version);  // undefined
+
+// 6. Пытаемся удалить название
+console.log("\n6. Удаляем название:");
+delete game.title;  // Не сработает
+console.log("Название осталось:", game.title);  // "Супер Игра"
+
+// 7. Доступ к чит-коду напрямую
+console.log("\n7. Прямой доступ к чит-коду:");
+console.log("game.cheatCode =", game.cheatCode);  // "IDKFA"
+
+19. Геттеры и сеттеры
+Что это: Специальные методы, которые выглядят как свойства, но могут выполнять код.
+
+Суть: Когда читаете свойство (obj.name) — работает геттер. Когда пишете (obj.name = "Вася") — работает сеттер.Геттер (get): Метод, который срабатывает при попытке прочитать значение свойства. Сеттер (set): Метод, который выполняется при попытке присвоить значение свойству, позволяя обработать это значение перед сохранением.
+// Пример 1: Полное имя пользователя
+let user = {
+    firstName: "Иван",
+    lastName: "Иванов",
+    
+    // Геттер - когда читаем свойство
+    get fullName() {
+        return `${this.firstName} ${this.lastName}`;
+    },
+    
+    // Сеттер - когда записываем свойство
+    set fullName(value) {
+        [this.firstName, this.lastName] = value.split(" ");
+    }
+};
+
+// Используем как обычное свойство
+console.log(user.fullName); // "Иван Иванов"
+
+user.fullName = "Петр Петров";
+console.log(user.firstName); // "Петр"
+console.log(user.lastName);  // "Петров"
+
+
+20.. DOM-дерево. Навигация по элементам это представление HTML-документа в виде дерева тегов. Такое дерево нужно для правильного отображения сайта и внесения изменений на страницах
+
+
+
+
+
+
+
+21.
+
+
+
+
+
+22.
+
+
+
+
+
+
+
+23.
+
+
+
+
+
+
+
+24. Работа со стилями 
+<div id="box" style="width:100px;height:100px;background:red;">Квадрат</div>
+<button onclick="makeBlue()">Сделать синим</button>
+<button onclick="hideBox()">Спрятать</button>
+
+<script>
+function makeBlue() {
+    let box = document.getElementById('box');
+    box.style.background = 'blue';
+    box.style.color = 'white';
+    box.style.borderRadius = '20px';
+}
+
+function hideBox() {
+    let box = document.getElementById('box');
+    // Спрятать/показать
+    if (box.style.display === 'none') {
+        box.style.display = 'block';
+    } else {
+        box.style.display = 'none';
+    }
+}
+</script>
+
+
+25. События нажатия мыши
+Что это: Обработка кликов и нажатий кнопок мыши.
+
+<button id="myBtn">Нажми меня</button>
+<p id="result"></p>
+
+<script>
+let btn = document.getElementById('myBtn');
+let result = document.getElementById('result');
+
+btn.addEventListener('click', function() {
+    result.textContent = 'Кнопка нажата!';
+});
+
+// Двойной клик
+btn.addEventListener('dblclick', function() {
+    result.textContent = 'Двойной клик!';
+});
+</script>
+
+26. Делегирование событий (event delegation) — это техника в JavaScript, при которой один обработчик события вешается на родительский элемент вместо добавления обработчиков каждому дочернему
+
+<ul id="list">
+    <li>Первый</li>
+    <li>Второй</li>
+    <li>Третий</li>
+</ul>
+<button onclick="addItem()">Добавить пункт</button>
+
+<script>
+let list = document.getElementById('list');
+
+// Один обработчик на весь список
+list.addEventListener('click', function(event) {
+    if (event.target.tagName === 'LI') {
+        alert('Выбран: ' + event.target.textContent);
+        event.target.style.background = 'yellow';
+    }
+});
+
+function addItem() {
+    let newItem = document.createElement('li');
+    newItem.textContent = 'Новый пункт';
+    list.appendChild(newItem);
+    // Новый элемент тоже будет работать!
+}
+</script>
+
+
+27. Наведение мыши
+
+<div id="area" style="width:200px;height:100px;border:1px solid black;">
+    Наведи сюда
+</div>
+<p id="info"></p>
+
+<script>
+let area = document.getElementById('area');
+let info = document.getElementById('info');
+
+area.addEventListener('mouseover', function() {
+    this.style.background = 'lightgreen';
+    info.textContent = 'Курсор над элементом';
+});
+
+area.addEventListener('mouseout', function() {
+    this.style.background = '';
+    info.textContent = 'Курсор ушел';
+});
+</script>
+
+
+
+28. События клавиатуры
+
+<input type="text" id="myInput" placeholder="Пишите здесь...">
+<p id="keyResult"></p>
+
+<script>
+let input = document.getElementById('myInput');
+let keyResult = document.getElementById('keyResult');
+
+input.addEventListener('keydown', function(event) {
+    keyResult.textContent = 'Нажата клавиша: ' + event.key;
+    
+    // Enter - отправить
+    if (event.key === 'Enter') {
+        alert('Вы написали: ' + this.value);
+        this.value = '';
+    }
+});
+</script>
+
+
+29. Взаимодействие с элементами формы через JS. Работа с input, select, checkbox и другими элементами форм. 
+input
+
+<input type="text" id="name" placeholder="Ваше имя">
+<button onclick="showName()">Показать имя</button>
+<p id="formResult"></p>
+
+<script>
+function showName() {
+    let nameInput = document.getElementById('name');
+    let result = document.getElementById('formResult');
+    
+    result.textContent = 'Привет, ' + nameInput.value + '!';
+}
+</script>
+
+
+select 
+<select id="simpleCity">
+    <option>Москва</option>
+    <option>Питер</option>
+    <option>Казань</option>
+</select>
+
+<button onclick="showSimpleCity()">Где живешь?</button>
+<p id="simpleResult"></p>
+
+<script>
+function showSimpleCity() {
+    let select = document.getElementById('simpleCity');
+    let result = document.getElementById('simpleResult');
+    
+    // Просто берем выбранный текст
+    result.textContent = "Ты живешь в " + select.value + "!";
+}
+</script>
+
+
+chekbox
+<!-- Галочка -->
+<input type="checkbox" id="myCheck"> Я согласен
+
+<!-- Кнопка -->
+<button onclick="check()">Проверить</button>
+
+<!-- Куда выводить результат -->
+<p id="res"></p>
+
+<script>
+function check() {
+    // Находим галочку
+    let ch = document.getElementById('myCheck');
+    
+    // Находим место для ответа
+    let r = document.getElementById('res');
+    
+    // Если галочка стоит
+    if (ch.checked) {
+        r.textContent = "ДА, согласен!";
+    } 
+    // Если галочки нет
+    else {
+        r.textContent = "НЕТ, не согласен!";
+    }
+}
+</script>
+
+
+
+30.Фокусировка элементов. Работа с фокусом (активным элементом) на странице.
+
+<input type="text" id="field1" placeholder="Поле 1">
+<input type="text" id="field2" placeholder="Поле 2">
+<p id="focusInfo"></p>
+
+<script>
+let field1 = document.getElementById('field1');
+let info = document.getElementById('focusInfo');
+
+field1.addEventListener('focus', function() {
+    info.textContent = 'Поле 1 в фокусе';
+    this.style.border = '2px solid blue';
+});
+
+field1.addEventListener('blur', function() {
+    info.textContent = 'Поле 1 потеряло фокус';
+    this.style.border = '1px solid gray';
+});
+</script>
+
+
+31.События, сопутствующие обновлению данных
+<input type="text" id="liveInput" placeholder="Пишите...">
+<p>Вы написали: <span id="liveText"></span></p>
+
+<script>
+let liveInput = document.getElementById('liveInput');
+let liveText = document.getElementById('liveText');
+
+// Обновление в реальном времени
+liveInput.addEventListener('input', function() {
+    liveText.textContent = this.value;
+});
+</script>
+
+
+32.Загрузка DOM, события при загрузке DOM. это процесс построения браузером древовидной структуры из HTML-кода для отображения страницы/ DOMContentLoaded: Событие, указывающее, что DOM полностью построен, и можно работать с элементами через JavaScript.
+load: Событие, которое срабатывает позже, когда загружены абсолютно все ресурсы, включая изображения и стили.
+<p id="loadStatus">Загрузка...</p>
+
+<script>
+// Когда страница загрузится
+window.addEventListener('load', function() {
+    document.getElementById('loadStatus').textContent = 'Страница загружена!';
+});
+
+// Когда DOM готов (раньше чем load)
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM готов!');
+});
+</script>
+
+33. Defer и Async. Скрипты с атрибутами defer загружаются и выполняются последовательно, а с async – асинхронно.
+<script>
+console.log('1. Скрипт выполняется сразу');
+</script>
+
+<script defer>
+console.log('3. Defer скрипт - после загрузки DOM');
+</script>
+
+<script async>
+console.log('2. Async скрипт - когда загрузится');
+</script>
+
+<p>Текст на странице</p>
+<script>
+console.log('4. Скрипт в конце body');
+</script>
+
+
+34. Основы сетевых запросов. Метод fetch()
+Что это: Способ получать и отправлять данные на сервер без перезагрузки страницы.
+<button onclick="getData()">Получить данные</button>
+<p id="result"></p>
+
+<script>
+async function getData() {
+    // 1. Отправляем запрос на сервер
+    let response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+    
+    // 2. Получаем данные в формате JSON
+    let data = await response.json();
+    
+    // 3. Показываем на странице
+    document.getElementById('result').textContent = 
+        `Заголовок: ${data.title}`;
+}
+</script>
+

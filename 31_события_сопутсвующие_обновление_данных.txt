@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Обновление данных</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>События обновления данных</h1>
+
+    <div class="box">
+        <h3>1. input - сразу при вводе</h3>
+        <input type="text" id="myInput">
+        <p>Вы ввели: <span id="result">ничего</span></p>
+    </div>
+
+    <div class="box">
+        <h3>2. checkbox - при изменении</h3>
+        <label>
+            <input type="checkbox" id="myCheckbox"> Отметьте меня
+        </label>
+        <p>Статус: <span id="checkResult">выключено</span></p>
+    </div>
+
+    <div class="box">
+        <h3>3. Кнопка обновления</h3>
+        <button id="myButton">+1</button>
+        <p>Счетчик: <span id="counter">0</span></p>
+    </div>
+
+<script>
+// 1. Для текстового поля
+let myInput = document.getElementById('myInput');
+let result = document.getElementById('result');
+
+myInput.addEventListener('input', function() {
+    result.textContent = this.value || 'ничего';
+});
+
+// 2. Для checkbox
+let myCheckbox = document.getElementById('myCheckbox');
+let checkResult = document.getElementById('checkResult');
+
+myCheckbox.addEventListener('change', function() {
+    if (this.checked) {
+        checkResult.textContent = 'включено';
+    } else {
+        checkResult.textContent = 'выключено';
+    }
+});
+
+// 3. Для кнопки
+let myButton = document.getElementById('myButton');
+let counter = document.getElementById('counter');
+let count = 0;
+
+myButton.addEventListener('click', function() {
+    count = count + 1;
+    counter.textContent = count;
+});
+</script>
+
+</body>
+</html>

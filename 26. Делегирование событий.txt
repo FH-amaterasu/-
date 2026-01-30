@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Делегирование событий</h3>
+<ul id="list">
+    <li>Первый</li>
+    <li>Второй</li>
+    <li>Третий</li>
+</ul>
+<button id="btn">Добавить пункт</button>
+
+<script>
+// Находим элементы
+var list = document.getElementById('list');
+var btn = document.getElementById('btn');
+
+// Клик по любому li
+list.onclick = function(e) {
+    if (e.target.tagName == 'LI') {
+        e.target.style.background = '#ff0';
+    }
+};
+
+// Добавить новый элемент
+btn.onclick = function() {
+    var li = document.createElement('li');
+    li.textContent = 'Новый пункт';
+    list.appendChild(li);
+};
+</script>
+
+</body>
+</html>

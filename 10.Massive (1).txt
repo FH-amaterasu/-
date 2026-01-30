@@ -1,0 +1,50 @@
+// Создание массива
+let fruits = ['яблоко', 'банан', 'апельсин'];
+
+// ДОБАВЛЕНИЕ элементов
+fruits.push('груша');          // В конец
+console.log(fruits);           // ['яблоко', 'банан', 'апельсин', 'груша']
+
+fruits.unshift('лимон');       // В начало
+console.log(fruits);           // ['лимон', 'яблоко', 'банан', 'апельсин', 'груша']
+
+fruits.splice(2, 0, 'киви');   // На позицию 2
+console.log(fruits);           // ['лимон', 'яблоко', 'киви', 'банан', 'апельсин', 'груша']
+
+// УДАЛЕНИЕ элементов
+let last = fruits.pop();       // Удалить последний
+console.log(last);             // 'груша'
+console.log(fruits);           // ['лимон', 'яблоко', 'киви', 'банан', 'апельсин']
+
+let first = fruits.shift();    // Удалить первый
+console.log(first);            // 'лимон'
+console.log(fruits);           // ['яблоко', 'киви', 'банан', 'апельсин']
+
+fruits.splice(1, 2);           // Удалить 2 элемента с позиции 1
+console.log(fruits);           // ['яблоко', 'апельсин']
+
+// ПОИСК элементов
+let fruits2 = ['яблоко', 'банан', 'апельсин', 'банан'];
+let index = fruits2.indexOf('банан');     // Найти индекс первого
+console.log(index);            // 1
+
+let lastIndex = fruits2.lastIndexOf('банан'); // Найти индекс последнего
+console.log(lastIndex);        // 3
+
+let exists = fruits2.includes('яблоко');  // Проверить наличие
+console.log(exists);           // true
+
+let found = fruits2.find(fruit => fruit.length > 5);  // Найти первый >5 символов
+console.log(found);            // 'апельсин'
+
+// ЗАМЕНА элементов
+fruits2[0] = 'манго';                     // Заменить по индексу
+console.log(fruits2);         // ['манго', 'банан', 'апельсин', 'банан']
+
+fruits2.splice(1, 1, 'персик');          // Заменить 1 элемент с позиции 1
+console.log(fruits2);         // ['манго', 'персик', 'апельсин', 'банан']
+
+let fruits3 = ['a', 'b', 'c', 'd', 'e'];
+fruits3.fill('фрукт', 0, 2);             // Заменить элементы 0-1 на 'фрукт'
+console.log(fruits3);         // ['фрукт', 'фрукт', 'c', 'd', 'e']
+
