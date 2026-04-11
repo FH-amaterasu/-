@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPath</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- СТРАНИЦА ВХОДА -->
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <h2><i class="fas fa-dumbbell"></i>FitPath</h2>
+            <p>Стань сильнее вместе с нами</p>
+        </div>
+
+        <div class="tabs-auth">
+            <button class="tab-auth-btn active" id="showLoginBtn">Вход</button>
+            <button class="tab-auth-btn" id="showRegisterBtn">Регистрация</button>
+        </div>
+
+        <div id="loginFormContainer" class="auth-form">
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Логин</label>
+                    <input type="text" id="loginUsername" placeholder="Твой логин" required>
+                </div>
+                <div class="input-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="btn-auth">Войти</button>
+                <div id="loginMessage" class="message"></div>
+            </form>
+        </div>
+
+        <div id="registerFormContainer" class="auth-form hidden">
+            <form id="registerForm">
+                <div class="input-group">
+                    <label>Логин</label>
+                    <input type="text" id="regUsername" placeholder="Придумай логин" required>
+                </div>
+                <div class="input-group">
+                    <label>Пароль</label>
+                    <input type="password" id="regPassword" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="btn-auth">Создать аккаунт</button>
+                <div id="registerMessage" class="message"></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ГЛАВНАЯ СТРАНИЦА -->
+<div id="mainPage" class="main-page">
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <h1><i class="fas fa-dumbbell"></i> FitPath</h1>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Выйти</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="home">Главная</button>
+            <button class="tab-btn" data-tab="workouts">Тренировки</button>
+            <button class="tab-btn" data-tab="nutrition">Питание</button>
+            <button class="tab-btn" data-tab="progress">Прогресс</button>
+            <button class="tab-btn" data-tab="admin">Управление</button>
+            <button class="tab-btn" data-tab="contacts">Контакты</button>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane active-pane" id="home">
+                <h2>Добро пожаловать!</h2>
+                <p>Твой путь к сильному телу и духу начинается здесь. FitPath — это больше, чем спортзал. Это сообщество, дисциплина и результат.</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <i class="fas fa-users"></i>
+                        <h3>300+ участников</h3>
+                        <p>Присоединяйся к комьюнити сильных людей</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-trophy"></i>
+                        <h3>12 программ</h3>
+                        <p>Для новичков и профи</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Ежедневные тренировки</h3>
+                        <p>Не пропускай ни дня</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="workouts">
+                <h2>Выбери программу тренировок</h2>
+                <div class="cards-grid" id="workoutsContainer"></div>
+            </div>
+
+            <div class="tab-pane" id="nutrition">
+                <h2>Планы питания</h2>
+                <div class="cards-grid" id="nutritionContainer"></div>
+            </div>
+
+            <div class="tab-pane" id="progress">
+                <h2>Твой прогресс</h2>
+                <div id="progressContainer"></div>
+            </div>
+
+            <div class="tab-pane" id="admin">
+                <h2><i class="fas fa-edit"></i> Управление контентом</h2>
+                <p style="margin-bottom: 1rem;">Здесь ты можешь редактировать программы тренировок и планы питания. Изменения сохраняются автоматически.</p>
+
+                <div class="admin-section">
+                    <h3><i class="fas fa-running"></i> Редактор тренировок</h3>
+                    <div id="workoutsEditor"></div>
+                </div>
+
+                <div class="admin-section">
+                    <h3><i class="fas fa-utensils"></i> Редактор питания</h3>
+                    <div id="nutritionEditor"></div>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="contacts">
+                <h2>Свяжись с нами</h2>
+                <div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Москва, ул. Спортивная 15, ТЦ Атлет</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (999) 123-45-67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@fitpath.ru</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <span>@fitpath_official</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальные окна (остаются те же) -->
+<div id="questionnaireModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 id="modalTitle">Анкета</h3>
+        <form id="questionnaireForm">
+            <div class="input-group">
+                <label>Возраст</label>
+                <input type="number" id="age" placeholder="Полных лет" required>
+            </div>
+            <div class="input-group">
+                <label>Пол</label>
+                <select id="gender" required>
+                    <option value="">Выберите</option>
+                    <option value="male">Мужской</option>
+                    <option value="female">Женский</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Уровень физической подготовки</label>
+                <select id="fitnessLevel" required>
+                    <option value="">Выберите</option>
+                    <option value="beginner">Новичок (менее 3 месяцев)</option>
+                    <option value="intermediate">Средний (3-12 месяцев)</option>
+                    <option value="advanced">Продвинутый (более года)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Рост (см)</label>
+                <input type="number" id="height" placeholder="например: 175" required>
+            </div>
+            <div class="input-group">
+                <label>Вес (кг)</label>
+                <input type="number" id="weight" placeholder="например: 70" required>
+            </div>
+            <div class="input-group">
+                <label>Заболевания / ограничения</label>
+                <input type="text" id="diseases" placeholder="Если есть, укажите">
+            </div>
+            <button type="submit" class="btn-submit">Получить программу</button>
+        </form>
+    </div>
+</div>
+
+<div id="programModal" class="modal">
+    <div class="modal-content">
+        <span class="close-program">&times;</span>
+        <h3 id="programTitle">Ваша программа тренировок</h3>
+        <div id="programContent"></div>
+    </div>
+</div>
+
+<script src="data/workoutsDB.js"></script>
+<script src="data/nutritionDB.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/workouts.js"></script>
+<script src="js/nutrition.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
